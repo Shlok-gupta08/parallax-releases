@@ -93,6 +93,10 @@ uniform sampler2D player;
 uniform sampler2D keys;
 uniform sampler2D padlock;
 uniform vec2 unlock;
+uniform float backlight;
+uniform float scanPhase;
+uniform vec4 camera;
+uniform vec4 hinge;
 uniform vec2 panelSize;
 uniform float expansion;
 uniform float checking;
@@ -154,7 +158,16 @@ vec3 displayColor(){
     }
     desk=mix(desk,lock,unlock.x);
     vec2 pin=(pt-vec2(756.,0.))/vec2(252.,32.)+vec2(.5,0.);
-    if(abs(pin.x-.5)<.5&&pin.y<=1.)desk=over(desk,texture(padlock,pin),unlock.x*(1.-checking));
+    if(abs(pin.x-.5)<.5&&pin.y<=1.) {
+      float pinOpacity=unlock.x*(1.-checking);
+      if(target.w>0.){
+        // Fade the small lock away before the scan, never after the check.
+        pinOpacity*=1.-smoothstep(0.,.44,checking);
+        pinOpacity*=1.-smoothstep(.48,.5,abs(pin.x-.5));
+        if(scanPhase>=1.) pinOpacity=0.;
+      }
+      desk=over(desk,texture(padlock,pin),pinOpacity);
+    }
   }
   // Let the two music wings open around the physical camera. The timer
   // and agent are separate pills, so reveal them without stretching their text.
@@ -203,7 +216,16 @@ vec3 displayColor(){
   vec2 dx=dFdx(q),dy=dFdy(q);
   if(expansion>0. && abs(q.x-.5)<=.5 && q.y<=1.){
     vec4 island=textureGrad(panel,q,dx,dy);
-    if(matched>0. && q.y<.72){
+    if(target.w>0. && checking>0.) {
+      // A soft pass of light follows the green face glyph into the check.
+      if(scanPhase<1.){
+        float sweep=exp(-sq((q.y-mix(.19,.77,scanPhase))/.092));
+        island.rgb*=(1.+.38*sweep)*(1.-smoothstep(.86,1.,scanPhase));
+      } else if(q.y>.72){
+        island.rgb*=smoothstep(.38,.89,matched);
+      }
+    }
+    if((matched>0. || scanPhase>=1.) && q.y<.72){
       // Reveal the ring clockwise and draw the check from left to right.
       vec2 point=(q-vec2(.5,.49))*vec2(252.,174.);
       float arc=fract(atan(point.x,-point.y)/6.2831853+1.);
@@ -222,7 +244,26 @@ void main(){
     vec3 desk=displayColor();
     float facing=clamp(dot(normal,view),0.,1.);
     float glass=.019*smoothstep(.54,1.,screen.x*.4+screen.y*.75);
-    pixel=vec4(desk*(.2+.8*smoothstep(.1,.93,facing))+glass,1.);
+    // The display is dark glass until the lid has cleared the base.
+    float reflection=.025+.043*exp(-sq((screen.x-.32+.45*screen.y-.40*facing)*3.));
+    if(backlight<1.){
+      // Reflect the deck in the dark glass, fading at the keyboard edges.
+      // Undo the camera tilt before intersecting the ray with the key plane.
+      vec3 reflected=reflect(-view,normal);
+      float c=cos(camera.z), s=sin(camera.z);
+      reflected.yz=mat2(c,-s,s,c)*reflected.yz;
+      vec3 point=objectPoint;
+      point.yz=mat2(hinge.x,hinge.y,-hinge.y,hinge.x)*point.yz+hinge.zw;
+      if(reflected.y<-.01){
+        vec2 hit=point.xz+reflected.xz*(.162-point.y)/reflected.y;
+        vec2 uv=(hit+vec2(1.4,.98))/vec2(2.8,1.12);
+        float coverage=smoothstep(0.,.08,uv.y)*smoothstep(0.,.08,1.-uv.y);
+        reflection+=coverage*(.022+.14*textureLod(keys,uv,2.6).r);
+      }
+      reflection+=.05*exp(-sq((facing-.44+.36*screen.y)*9.));
+    }
+    vec3 lit=desk*(.2+.8*smoothstep(.1,.93,facing));
+    pixel=vec4(mix(vec3(reflection),lit,backlight)+glass,1.);
     return;
   }
   vec3 r=reflect(-view,normal);
@@ -424,6 +465,8 @@ function renderer(gl, data, images) {
     hinge = location('hinge'),
     framing = location('framing'),
     unlock = location('unlock'),
+    backlight = location('backlight'),
+    scanPhase = location('scanPhase'),
     checking = location('checking'),
     playerOpacity = location('playerOpacity'),
     matchedProgress = location('matched'),
@@ -434,7 +477,22 @@ function renderer(gl, data, images) {
 
   // Keep the drawing buffer viewport-sized even when the laptop extends well beyond the frame.
   return (
-    { pose, target, x, y, width, screen, amount, locked, desktop, player, matched, display },
+    {
+      pose,
+      target,
+      x,
+      y,
+      width,
+      screen,
+      amount,
+      locked,
+      desktop,
+      player,
+      matched,
+      power = 1,
+      scanPhase: phase = 0,
+      display,
+    },
     w,
     h,
   ) => {
@@ -465,6 +523,8 @@ function renderer(gl, data, images) {
     gl.uniform1f(playerOpacity, player);
     gl.uniform1f(matchedProgress, screen === 'match' ? matched : 0);
     gl.uniform2f(unlock, locked, desktop);
+    gl.uniform1f(backlight, power);
+    gl.uniform1f(scanPhase, phase);
     gl.uniform1f(expand, amount);
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_INT, 0);
   };
@@ -497,7 +557,7 @@ export async function studio(canvas, refresh) {
     ].map(async (name) => {
       const image = new Image();
       const file = { wallpaper: 'golden-gate', lightMap: 'light' }[name] ?? name;
-      image.src = name === 'wallpaper' ? 'assets/afterglow.svg' : 'assets/' + file + '.webp';
+      image.src = 'assets/' + file + '.webp';
       await image.decode();
       // The housing has no interface text. A two-times studio pass is
       // enough for the monitor at its largest layout size.

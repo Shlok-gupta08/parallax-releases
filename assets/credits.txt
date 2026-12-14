@@ -13,6 +13,6 @@ Adapted for Parallax with separate hinge and base, quantised geometry, new light
 
 Wallpaper
 
-Afterglow, Parallax.
+Golden Gate Sunset (GG_A_SUNSET), Apple Inc. Still frame from the macOS aerial, cropped for each display. The model license above covers the laptop geometry only.
 
 MacBook Pro, Studio Display and Apple are trademarks of Apple Inc. No Apple endorsement is implied.

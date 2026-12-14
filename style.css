@@ -316,7 +316,7 @@ h2 {
   font-weight: 500;
   transition: background 0.3s;
 }
-.plan:hover {
+a.plan:hover {
   background: #212122;
 }
 .plan b {
@@ -976,7 +976,7 @@ canvas {
   inset: 10.2759% 13.6825% 17.4161%;
   border-radius: 1.5% 1.5% 0 0 / 2.3% 2.3% 0 0;
   overflow: hidden;
-  background: calc(76% - var(--lock) * 44.6%) center/cover url(assets/afterglow.svg);
+  background: calc(76% - var(--lock) * 44.6%) center/cover url(assets/golden-gate.webp);
 }
 .flat > div:before,
 .flat > div:after {
@@ -1144,7 +1144,7 @@ canvas {
   aspect-ratio: 16 / 9;
   background:
     url(assets/monitor.webp) center/cover,
-    url(assets/afterglow.svg) 76% center/cover;
+    url(assets/golden-gate.webp) 76% center/cover;
 }
 .bezel img {
   position: absolute;
@@ -1290,7 +1290,7 @@ s {
     background 0.3s,
     transform 0.5s;
 }
-.plan:hover {
+a.plan:hover {
   transform: translateY(-5px);
 }
 details[open] {
@@ -1643,7 +1643,7 @@ details[open] {
   overflow: hidden;
   background:
     linear-gradient(to bottom, transparent, #111113 99%),
-    url(assets/afterglow.svg) center 15%/145% auto;
+    url(assets/golden-gate.webp) center 15%/145% auto;
   mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
 }
 #layouts figure + figure div {
@@ -1675,6 +1675,6 @@ details[open] {
   animation-delay: 0.1s;
 }
 
-@media (max-width: 850px) {
-  footer { flex-wrap: wrap; height: auto; padding-block: 24px; }
+@media (max-width: 1150px) {
+  footer { flex-wrap: wrap; height: auto; padding-block: 24px; gap: 16px 24px; }
 }

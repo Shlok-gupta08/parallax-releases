@@ -1,6 +1,6 @@
 // Distances are measured in viewport heights. Each hold leaves room to read before the next move.
 export const duration = 7.55;
-export const landingMs = 3550;
+export const landingMs = 4800;
 export const revealMs = 1050;
 export const shutAngle = 1.91951;
 
@@ -66,34 +66,68 @@ export function displayAt(t, setup, narrow) {
 // once its Live Activities have resolved.
 export const displayCopyAt = (t) => ease(t, 6.54, 6.96);
 
-// One unwrapped orbit. Keep the thumb recess on the optical axis during
-// the macro pullback, then track the centre of the opening computer.
-function landingAt(p, { w, h, hero }) {
-  const trace = ease(p, 0.06, 0.29);
-  const swing = ease(p, 0.075, 0.975);
-  const lift = ease(p, 0.105, 0.88);
-  const settle = ease(p, 0.5, 1);
+// The top centre of the active glass, measured in studio.mesh coordinates.
+// Track the same point on the lid through its rigid hinge transform.
+function notchAt(angle) {
+  const [c, s, ty, tz] = lidTransform(angle);
+  return [c * 2.3507 + s * 2.0758 + ty, s * 2.3507 - c * 2.0758 + tz];
+}
+
+// Project the top of the screen in the final hero shot. This lets us
+// interpolate the notch's position in pixels independently of magnification.
+function heroNotchY(hero) {
+  const [y, z] = notchAt(0.43);
+  const c = Math.cos(-0.081),
+    s = Math.sin(-0.081);
+  const depth = (y - 1.19) * s + z * c;
+  const height = (y - 1.19) * c - z * s;
+  const scale = (14.14 * 1.024 * 12.5) / (2 * 1.455 * 21);
+  return hero.y - (hero.width * scale * height) / (12.5 - depth);
+}
+
+const [closedY, closedZ] = notchAt(shutAngle);
+
+function landingAt(ms, { w, h, hero }, key, expansion) {
+  const lift = ease(ms, 65, 1660);
+  const angle = mix(shutAngle, 0.43, lift);
+  const [ny, nz] = notchAt(angle);
+  const follow = ease(ms, 0, 725);
+  const settle = ease(ms, 3160, landingMs);
   const macro = 7.25 * Math.max(w, 1.6 * h);
-  const orbit = Math.min(1.02 * w, 1.25 * h);
-  // Interpolate magnification in stops to keep the first few frames legible.
-  const scale = ease(p, 0, 0.48);
-  const width = mix(macro * (orbit / macro) ** scale, hero.width, settle);
+  const close = Math.min(5.45 * h, 5.25 * w);
+  const focus = Math.exp(mix(Math.log(macro), Math.log(close), ease(ms, 485, 1800)));
+  const width = Math.exp(mix(Math.log(focus), Math.log(hero.width), settle));
+  const scanY = h * mix(0.245, 0.14, ease(w / h, 0.55, 1.15));
+  const gaze = mix(h / 2, scanY, ease(ms, 250, 1680));
+
+  const scan = ease(ms, 1660, 2060);
+  const confirm = ease(ms, 2370, 2680);
+  const retract = ease(ms, 2850, 3200);
+  const controls = ms >= 3200;
   return {
     x: mix(w / 2, hero.x, settle),
-    y: mix(h / 2, hero.y, settle),
+    y: mix(gaze, heroNotchY(hero), settle),
     width,
     closed: 1 - lift,
-    pose: [
-      mix(shutAngle, 0.43, lift),
-      (1 - swing) * Math.PI * 2,
-      mix(0.176 + 0.234 * ease(p, 0.09, 0.43), -0.081, ease(p, 0.48, 0.97)),
-      1.024,
-    ],
-    target: [0, mix(0.24, 1.19, lift), 1.23 * (1 - trace), 1 - settle],
+    pose: [angle, 0, mix(0.176, -0.081, ease(ms, 15, 1100)), 1.024],
+    target: [0, ny + (0.24 - closedY) * (1 - follow), nz + (1.23 - closedZ) * (1 - follow), 1 - settle],
+    power: ease(ms, 670, 1450),
+    screen: controls ? key : ms < 2370 ? 'scan' : 'match',
+    amount: controls
+      ? expansion * ease(ms, 3550, 4250)
+      : scan * (1 - retract) * (1 - 0.055 * Math.sin(Math.PI * confirm)),
+    locked: 1 - ease(ms, 3020, 3600),
+    desktop: ease(ms, 3200, 3780),
+    player: 0,
+    matched: confirm,
+    scanPhase: ease(ms, 1900, 2370),
+    display: null,
   };
 }
 
 export function sceneAt(t, layout, intro, key, expansion, music = key === 'padlock' ? 1 : 0) {
+  const ms = intro * (landingMs + revealMs);
+  if (t === 0 && ms < landingMs) return landingAt(ms, layout, key, expansion);
   const { w, h, hero, setup } = layout;
   const narrow = w <= 800 && h > 540;
   const zoom = ease(t, 0, 1.08);
@@ -133,8 +167,6 @@ export function sceneAt(t, layout, intro, key, expansion, music = key === 'padlo
   ];
   let screen = key,
     amount = expansion * (1 - ease(t, 2.28, 2.67));
-  const elapsed = (t === 0 ? intro : 1) * (landingMs + revealMs);
-  amount *= ease(elapsed, landingMs, landingMs + 530);
   if (screen === 'padlock') amount = 0;
   if (t >= 2.7) {
     screen = t < 4.47 ? 'scan' : 'match';
@@ -153,7 +185,5 @@ export function sceneAt(t, layout, intro, key, expansion, music = key === 'padlo
   const locked = Math.max(player, ease(t, 2.91, 3.25)) * (1 - ease(t, 4.79, 5.09));
   const desktop = t < 3.15 ? (1 - music) * (1 - ease(t, 2.52, 3.03)) : ease(t, 4.88, 5.12);
   const display = t > 5.32 ? displayAt(t, setup, narrow) : null;
-  const camera =
-    elapsed < landingMs ? landingAt(elapsed / landingMs, layout) : { x, y, width, pose, closed };
-  return { ...camera, amount, screen, desktop, locked, player, matched, display };
+  return { x, y, width, pose, closed, amount, screen, desktop, locked, player, matched, display };
 }

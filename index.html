@@ -24,15 +24,16 @@
         }, 4000);
       }
     </script>
-    <link rel="preload" as="image" href="assets/afterglow.svg" />
+    <link rel="preload" as="image" href="assets/golden-gate.webp" />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="home.js"></script>
+    <script type="module" src="pricing.js"></script>
   </head>
   <body id="overview">
     <header>
       <a class="brand" href="#overview"><img src="assets/icon.svg" alt="" />Parallax</a>
       <nav aria-label="Main">
-        <a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#accounts">Accounts</a
+        <a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a
         ><a href="#faq">FAQ</a>
       </nav>
       <button class="small" data-download>Download <i data-icon="download"></i></button>
@@ -56,9 +57,9 @@
                   <button class="primary" data-download>
                     <i data-icon="apple"></i>Download for Mac
                   </button>
-                  <a class="buy" href="#accounts">How to sign in</a>
+                  <a class="buy" href="#pricing">Plans <b id="price"></b></a>
                 </div>
-                <small>macOS Sonoma 14 or later</small>
+                <small>7-day free trial. Introductory pricing.</small>
               </div>
               <div class="showroom">
                 <div class="slot"></div>
@@ -216,11 +217,12 @@
           </div>
         </div>
       </section>
-      <section id="accounts" class="section wrap reveal">
-        <h2>One account. <span>Your Macs.</span></h2>
-        <p>Open Account &amp; Plans in the Mac app. Your first Google sign-in creates your Parallax account.
-          Use it again to check your trial, redeem an access key or restore your license.</p>
-        <p><a href="privacy/">Privacy Policy</a> · <a href="terms/">Terms of Service</a></p>
+      <section id="pricing" class="section wrap reveal">
+        <h2>Pay once. <span>Keep it.</span></h2>
+        <p>Introductory pricing for early adopters. Try every feature free for seven days.</p>
+        <div id="plans"></div>
+        <button class="primary" data-download><i data-icon="apple"></i>Download for Mac</button>
+        <small>Requires macOS Sonoma 14 or later.</small>
       </section>
       <section id="faq" class="section wrap">
         <h2>Common questions.</h2>
@@ -239,7 +241,7 @@
         </details>
         <details class="reveal">
           <summary>Can I add more Macs later?</summary>
-          Single supports one active Mac and Pro supports up to three. Manage your Macs in Account &amp; Plans.
+          Yes. With introductory pricing, upgrading from one Mac to three costs $5.
         </details>
         <details class="reveal">
           <summary>Where does dictation run?</summary>
@@ -251,6 +253,7 @@
     <footer>
       <a class="brand" href="#overview"><img src="assets/icon.svg" alt="" />Parallax</a
       ><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Service</a>
+      <a href="mailto:parallax.support08@gmail.com">parallax.support08@gmail.com</a>
       <a href="assets/credits.txt">Credits</a><a href="#faq">FAQ</a
       ><a href="#overview">Back to top ↑</a>
     </footer>
