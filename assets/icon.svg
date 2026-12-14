@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <path id="body" d="M64 1C94 1 107 1 117 11S127 35 127 64C127 93 127 107 117 117S93 127 64 127C35 127 21 127 11 117S1 93 1 64C1 35 1 21 11 11S35 1 64 1Z"/>
+    <linearGradient id="rim" x1=".32" y1="0" x2=".74" y2="1">
+      <stop stop-color="#838489"/><stop offset=".2" stop-color="#3c3d41"/>
+      <stop offset=".55" stop-color="#1e1f22"/><stop offset="1" stop-color="#4c4d51"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".24" cy="-.27" r="1.2">
+      <stop stop-color="#414246"/><stop offset=".32" stop-color="#1a1b1e"/>
+      <stop offset=".78" stop-color="#09090a"/><stop offset="1" stop-color="#040405"/>
+    </radialGradient>
+    <linearGradient id="silver" x1=".2" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#e4e5e9"/>
+      <stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#c3c5cb"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".1" x2=".8" y2="1">
+      <stop stop-color="#fff"/><stop offset=".28" stop-color="#a3a3ab"/>
+      <stop offset=".5" stop-color="#fff"/><stop offset=".76" stop-color="#55575f"/>
+      <stop offset="1" stop-color="#b6b8bd"/>
+    </linearGradient>
+    <g id="shift">
+      <path d="M18 41A32 32 0 0 1 50 9h6a31 31 0 0 1 0 62H45V55h11a15 15 0 0 0 0-30h-6a16 16 0 0 0-16 16v41L18 92Z"/>
+      <path d="M45 47v-5c0-6 4-9 10-9h4v5c0 6-4 9-10 9Z"/>
+    </g>
+  </defs>
+  <use href="#body" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.3"/>
+  <g transform="translate(17.25 20.3) scale(.93)" stroke-linejoin="round">
+    <use href="#shift" y="2.2" fill="#000" stroke="#000" stroke-width="2.5"/>
+    <use href="#shift" y="1" fill="url(#edge)" stroke="url(#edge)" stroke-width="1.2"/>
+    <use href="#shift" fill="url(#silver)" stroke="url(#edge)" stroke-width=".85"/>
+  </g>
+</svg>

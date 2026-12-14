@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Parallax — The Dynamic Island for Mac</title>
+    <meta
+      name="description"
+      content="Control your Mac, dictate and follow AI tasks from your Mac’s notch. Explore Parallax for macOS 14 and later."
+    />
+    <link rel="icon" href="assets/icon.svg" />
+    <script>
+      // Suppress the settled page before its first paint, including cached reloads.
+      if (
+        (!location.hash || location.hash === '#overview') &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward' &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        const root = document.documentElement;
+        root.dataset.opening = 'loading';
+        // A stalled module or asset must never strand the visitor.
+        setTimeout(() => {
+          if (root.dataset.opening === 'loading') delete root.dataset.opening;
+        }, 4000);
+      }
+    </script>
+    <link rel="preload" as="image" href="assets/afterglow.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="home.js"></script>
+  </head>
+  <body id="overview">
+    <header>
+      <a class="brand" href="#overview"><img src="assets/icon.svg" alt="" />Parallax</a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#accounts">Accounts</a
+        ><a href="#faq">FAQ</a>
+      </nav>
+      <button class="small" data-download>Download <i data-icon="download"></i></button>
+      <button id="menu" aria-label="Toggle navigation" aria-expanded="false"></button>
+    </header>
+    <main>
+      <section class="story" aria-label="Parallax for Mac">
+        <div id="features" class="cue"></div>
+        <div id="privacy" class="cue"></div>
+        <div class="stage">
+          <div class="hero">
+            <div class="wrap hero-inner">
+              <div class="intro">
+                <h1>Parallax</h1>
+                <h2>The Dynamic Island <span>for Mac.</span></h2>
+                <p>
+                  Adjust your Mac, check on AI agents, dictate a thought or hand off a file. All from the
+                  notch.
+                </p>
+                <div class="buttons">
+                  <button class="primary" data-download>
+                    <i data-icon="apple"></i>Download for Mac
+                  </button>
+                  <a class="buy" href="#accounts">How to sign in</a>
+                </div>
+                <small>macOS Sonoma 14 or later</small>
+              </div>
+              <div class="showroom">
+                <div class="slot"></div>
+                <div class="preview-controls">
+                  <div class="picker" role="group" aria-label="Preview a Parallax feature"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="viewport">
+            <div class="display" inert>
+              <div class="copy">
+                <h2>Beyond <span>the notch.</span></h2>
+                <p>
+                  Parallax mirrors your Live Activities on your external display, with or without a
+                  notch.
+                  <button id="compare" aria-haspopup="dialog">
+                    Compare layouts <span aria-hidden="true">+</span>
+                  </button>
+                </p>
+              </div>
+              <div
+                class="setup"
+                role="img"
+                aria-label="A Studio Display XDR mirroring the MacBook’s Live Activities in a floating island"
+              >
+                <svg
+                  class="wire"
+                  viewBox="0 0 1000 580"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    id="cable"
+                    pathLength="1"
+                    d="M589 312 C589 505 629 528 557 536 C514 541 497 567 421 567"
+                  />
+                  <use href="#cable" />
+                </svg>
+                <div class="monitor">
+                  <div class="bezel"><img src="assets/floating.webp" alt="" /></div>
+                </div>
+              </div>
+            </div>
+            <div class="hardware" role="img" aria-label="Space Black MacBook Pro showing Parallax">
+              <div class="flat" aria-hidden="true">
+                <div><span class="player"></span><img src="assets/controls.webp" alt="" /></div>
+              </div>
+              <div class="folded" aria-hidden="true"></div>
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <div class="shade"></div>
+            <section class="closeup wrap" inert>
+              <div class="picker" role="group" aria-label="Choose a close-up"></div>
+              <div class="caption">
+                <h2></h2>
+                <p></p>
+              </div>
+            </section>
+            <section class="facts wrap" aria-label="Everyday shortcuts" inert>
+              <article>
+                <i data-icon="mixer"></i><strong>Turn down one app.</strong> Quiet the music without
+                turning down your call.
+              </article>
+              <article>
+                <i data-icon="layers"></i><strong>Copy now. Find it later.</strong> Search past clips,
+                from a single link to a whole screenshot.
+              </article>
+              <article>
+                <i data-icon="windows"></i><strong>Make room in a keystroke.</strong> Snap two windows
+                side by side for a quick comparison.
+              </article>
+              <article>
+                <i data-icon="script"></i><strong>Look up as you speak.</strong> A teleprompter under the
+                camera follows your voice.
+              </article>
+            </section>
+            <section class="face copy" inert>
+              <p class="eyebrow">Face Unlock</p>
+              <h2>Lift the lid.<br /><span>Look right in.</span></h2>
+              <p>
+                Unlock your Mac with a glance. Parallax matches your face locally using the built-in
+                camera. The frames stay on your Mac.
+              </p>
+              <small
+                >Uses a standard webcam. For stronger protection, use Touch ID or your password.</small
+              >
+            </section>
+          </div>
+        </div>
+      </section>
+      <section class="explore wrap">
+        <button id="expand" aria-expanded="false" aria-controls="catalog">
+          Explore more of Parallax <span aria-hidden="true"></span>
+        </button>
+        <div id="catalog" inert>
+          <div>
+            <div class="columns">
+              <section>
+                <h3>Everyday essentials</h3>
+                <dl>
+                  <dt>Command Bar</dt>
+                  <dd>Launch apps, find files and run calculations from the keyboard.</dd>
+                  <dt>Calendar</dt>
+                  <dd>See your next meeting and jump straight into the call.</dd>
+                  <dt>Scratchpad</dt>
+                  <dd>Jot down a thought in Markdown without leaving the app you’re in.</dd>
+                  <dt>Text snippets</dt>
+                  <dd>Turn a few letters into a whole reply.</dd>
+                  <dt>Downloads</dt>
+                  <dd>Check progress, then send the finished file to your Shelf.</dd>
+                  <dt>Focus timers</dt>
+                  <dd>Start a Pomodoro session or set a simple countdown.</dd>
+                </dl>
+              </section>
+              <section>
+                <h3>Sound and screen</h3>
+                <dl>
+                  <dt>Now Playing</dt>
+                  <dd>Switch music sources and follow the lyrics in sync.</dd>
+                  <dt>Screen recorder</dt>
+                  <dd>Add a camera bubble to a walkthrough. Trim it or export a GIF.</dd>
+                  <dt>Screenshot editor</dt>
+                  <dd>Mark up a capture, blur a detail or pin it above your work.</dd>
+                  <dt>Text recognition</dt>
+                  <dd>Copy words out of an image or a paused video.</dd>
+                  <dt>Camera preview</dt>
+                  <dd>Check your framing before you join the call.</dd>
+                  <dt>Lock Screen Player</dt>
+                  <dd>Keep playback controls and lyrics handy while your Mac is locked.</dd>
+                </dl>
+              </section>
+              <section>
+                <h3>Your workspace</h3>
+                <dl>
+                  <dt>Dock previews</dt>
+                  <dd>Hover over an app to spot the window you need.</dd>
+                  <dt>Keep Awake</dt>
+                  <dd>Keep the display on through a presentation or a long read.</dd>
+                  <dt>System metrics</dt>
+                  <dd>See memory, network and CPU activity in the menu bar.</dd>
+                  <dt>Radial menu</dt>
+                  <dd>Put your favorite actions around the pointer.</dd>
+                  <dt>Clean desktop</dt>
+                  <dd>Hide desktop icons before you share your screen.</dd>
+                  <dt>Quit protection</dt>
+                  <dd>Guard against an accidental ⌘Q or ⌘W.</dd>
+                </dl>
+              </section>
+            </div>
+            <button class="more" data-download>
+              Discover more in the Mac app <i data-icon="arrow"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="accounts" class="section wrap reveal">
+        <h2>One account. <span>Your Macs.</span></h2>
+        <p>Open Account &amp; Plans in the Mac app. Your first Google sign-in creates your Parallax account.
+          Use it again to check your trial, redeem an access key or restore your license.</p>
+        <p><a href="privacy/">Privacy Policy</a> · <a href="terms/">Terms of Service</a></p>
+      </section>
+      <section id="faq" class="section wrap">
+        <h2>Common questions.</h2>
+        <details class="reveal">
+          <summary>Does my Mac need a notch?</summary>
+          Parallax also works as a floating capsule. Use it on a Mac without a notch or move it to an
+          external display.
+        </details>
+        <details class="reveal">
+          <summary>Which versions of macOS are supported?</summary>
+          Parallax requires macOS Sonoma 14 or later.
+        </details>
+        <details class="reveal">
+          <summary>How does the trial work?</summary>
+          Sign in on your Mac to check eligibility. Your first sign-in creates your account. The seven-day trial is limited to one account and one Mac.
+        </details>
+        <details class="reveal">
+          <summary>Can I add more Macs later?</summary>
+          Single supports one active Mac and Pro supports up to three. Manage your Macs in Account &amp; Plans.
+        </details>
+        <details class="reveal">
+          <summary>Where does dictation run?</summary>
+          Parallax transcribes speech locally on your Mac, so you can dictate without sending recordings
+          to a cloud transcription service.
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#overview"><img src="assets/icon.svg" alt="" />Parallax</a
+      ><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Service</a>
+      <a href="assets/credits.txt">Credits</a><a href="#faq">FAQ</a
+      ><a href="#overview">Back to top ↑</a>
+    </footer>
+    <dialog id="layouts" aria-labelledby="layout-title">
+      <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+      <h2 id="layout-title">One island. <span>Two layouts.</span></h2>
+      <p>Your Live Activities stay in sync as the island adapts to each screen.</p>
+      <figure>
+        <div>
+          <img
+            src="assets/notched.webp"
+            alt="Timer, album art, equalizer and an active session around the MacBook camera"
+          />
+        </div>
+        <figcaption><strong>MacBook Pro</strong> · Around the notch.</figcaption>
+      </figure>
+      <figure>
+        <div>
+          <img
+            src="assets/floating.webp"
+            alt="The same activities with Afterglow named in the floating music capsule"
+          />
+        </div>
+        <figcaption><strong>Studio Display</strong> · In a floating island.</figcaption>
+      </figure>
+    </dialog>
+    <dialog id="download" aria-label="Download Parallax">
+      <button aria-label="Close" class="close">×</button><img src="assets/icon.svg" alt="" width="88" />
+      <h2>Parallax for Mac</h2>
+      <p>7-day free trial · macOS 14 or later</p>
+      <div role="status"></div>
+      <a class="primary" hidden>Download .dmg</a>
+    </dialog>
+  </body>
+</html>
