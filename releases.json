@@ -1,5 +1,20 @@
 [
   {
+    "tag_name": "v1.1.0+build.20261215200246",
+    "prerelease": false,
+    "draft": false,
+    "body": "> **Installation notice**\n> This Apple silicon build is signed with Apple Development and has not been notarized by Apple. macOS may prevent it from opening.\n\n\n### Highlights\n- Upfront 100% On-Device Privacy promise in Onboarding before macOS permission prompts, plus expandable per-permission feature lists showing exactly which features need each permission.\n- Strict macOS permission and Dynamic Island dependency gating across All Features and Settings so features never silently toggle on without their required access.\n- Reorganized All Features page into clear categorized sections with plain-English `?` explanations on every feature and Keep Awake featured in Recommended Essentials.\n- Live Free Trial countdown banner right on the Home screen with one-click upgrade access.\n- Real Claude Code 5-hour & 7-day plan limits directly from Claude Code OAuth (no Claude Desktop app required), modern Antigravity.app live activity support, full Cursor AI Agent pipeline, and one-click Keep Awake \"Switch to Manual\" mode.\n\n### Added\n- Dedicated **100% On-Device Privacy** step in onboarding right before the macOS permissions step, plus expandable `\"Used by N features\"` disclosures on every permission card in Onboarding and Settings.\n- Strict permission & Dynamic Island prerequisite enforcement (`FeatureRequirementGate`) across All Features, Dynamic Island activities, AI Agents, Voice & Prompt, Windows & Dock, Input & Shortcuts, Capture & Tools, Files & Clipboard, and Sound.\n- **Keep Awake \u2192 Switch to Manual** (and duration submenu) across Dynamic Island controls/strips/pills, menu bar icon right-click menu, menu bar popover, Quick Launcher, and Settings \u2192 Display & Energy.\n- **Cursor AI Agent** provider pipeline reading local Cursor state (`state.vscdb`), active composer sessions, and Cursor plan & model usage limits.\n- Upfront **Free Trial** remaining-time banner on the Home workspace linking straight to Account & Plans.\n- Plain-English `?` tooltips and curated sections across the All Features catalog (moving Green-Button Maximize to Windows & Dock and featuring Keep Awake in Recommended Essentials).\n- **Vorssaint v1 Settings Import:** Import XML and binary Vorssaint v1 backups directly from Settings \u2192 Backup & Reset, preserving preferences and feature switches.\n\n### Fixed\n- Fetch **Claude Code** 5-hour & 7-day plan limits and exact reset timestamps directly via Claude Code's local OAuth credentials so limits appear alongside cost even without Claude Desktop installed.\n- Discover modern **Antigravity.app** (`language_server`) via `~/.gemini/antigravity/daemon/hub_<port>.json` with live PID verification so Antigravity.app sessions trigger Dynamic Island Live Activity and Keep Awake automation.\n- Grey out and disable plan selection cards on the website checkout page until the customer signs in.\n- Include the styled drag-and-drop **Applications** folder shortcut inside the published `Parallax.dmg` installer.",
+    "assets": [
+      {
+        "name": "Parallax.dmg",
+        "browser_download_url": "https://github.com/Shlok-gupta08/parallax-releases/releases/download/v1.1.0%2Bbuild.20261215200246/Parallax.dmg",
+        "size": 64246088,
+        "digest": "sha256:b14b3ff2e9f4ff0cb491cba372efa4baed819488d5091048b9788eb4557fea39"
+      }
+    ],
+    "unnotarized": true
+  },
+  {
     "tag_name": "v1.0.0+build.20261215030440",
     "prerelease": false,
     "draft": false,
