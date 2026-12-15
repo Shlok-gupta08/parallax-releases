@@ -2,6 +2,16 @@
 export const duration = 7.55;
 export const landingMs = 4800;
 export const revealMs = 1050;
+// Advance only between presented frames. Shader stalls and background tabs
+// must not consume an entire stage of the opening.
+export function openingClock() {
+  let lastFrame, elapsed = 0;
+  return (now) => {
+    if (now != null && lastFrame != null) elapsed += Math.min(100, Math.max(0, now - lastFrame));
+    lastFrame = now;
+    return elapsed;
+  };
+}
 export const shutAngle = 1.91951;
 
 // The rig's open pose is correct, but its tour pivot leaves the lid short

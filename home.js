@@ -11,6 +11,7 @@ import {
   duration,
   landingMs,
   revealMs,
+  openingClock,
 } from './timeline.mjs';
 import { studio, flatStudio } from './studio.js';
 
@@ -79,7 +80,6 @@ let selected = 0,
   frame,
   layout,
   draw,
-  introStart,
   changed,
   previous;
 let music = 0,
@@ -183,14 +183,15 @@ function finishOpening() {
   request();
 }
 
+const openingTime = openingClock();
+
 // Draw the exact poster pose before starting the clock. Texture uploads
 // and the first shader compilation can take several frames on a cold load.
 function openingProgress(now) {
   if (motion.matches || scrollY > 0) finishOpening();
   if (!root.dataset.opening || !draw) return 1;
   if (root.dataset.opening === 'loading') return 0;
-  introStart ??= now;
-  const elapsed = now - introStart;
+  const elapsed = openingTime(document.hidden ? null : now);
   if (elapsed >= landingMs + revealMs) finishOpening();
   else if (elapsed >= landingMs && root.dataset.opening !== 'reveal') root.dataset.opening = 'reveal';
   return clamp(elapsed / (landingMs + revealMs));
@@ -205,6 +206,9 @@ function render(now) {
   const t = positionAt(distance, h, still);
   const intro = openingProgress(now);
   autoplay(distance < 1.96);
+  // Keep the poster on screen while loading. Painting the flat fallback here
+  // would compete with the model for bandwidth and decode time.
+  if (root.dataset.opening === 'loading' && !draw) return;
   if (t !== previousTime) {
     paintSections(t, h);
     previousTime = t;
@@ -275,7 +279,7 @@ function paintLaptop(t, now, w, h, still, intro) {
     }
     if (!rendered) flatStudio(flat, state);
     hardware.classList.toggle('fallback', !rendered);
-    monitor.hidden = !!rendered;
+    monitor.hidden = !!rendered || !state.display;
     const content =
       {
         scan: 'Face Unlock scanning',
@@ -295,16 +299,25 @@ const observer = new ResizeObserver(measure);
 window.addEventListener('scroll', request, { passive: true });
 window.addEventListener('hashchange', finishOpening);
 window.addEventListener('pagehide', finishOpening);
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' || event.key === 'Tab') finishOpening();
-});
+document.addEventListener('intro-skipped', request);
 motion.addEventListener('change', request);
-document.addEventListener('visibilitychange', request);
+document.addEventListener('visibilitychange', () => {
+  openingTime(null);
+  request();
+});
 $('#download').addEventListener('close', request);
+let lastIntroProgress = 0;
+function notifyIntroProgress() {
+  const now = performance.now();
+  if (now - lastIntroProgress < 200) return;
+  lastIntroProgress = now;
+  document.dispatchEvent(new Event('intro-progress'));
+}
+
 studio($('canvas'), () => {
   previous = null;
   request();
-})
+}, { deferExtras: true, onProgress: notifyIntroProgress })
   .then((renderer) => {
     draw = renderer;
     previous = null;
@@ -313,6 +326,7 @@ studio($('canvas'), () => {
   .catch(() => {
     hardware.classList.add('fallback');
     finishOpening();
+    request();
   });
 
 const expand = $('#expand');

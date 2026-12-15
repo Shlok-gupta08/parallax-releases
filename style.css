@@ -640,6 +640,23 @@ dialog img,
   color: #b6b6bc;
   line-height: 1.5;
 }
+#skip-intro {
+  display: none;
+}
+:root:is([data-opening='loading'], [data-opening='orbit']) #skip-intro {
+  display: block;
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 5;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  background: #101012ad;
+  border: 1px solid #ffffff38;
+  border-radius: 99px;
+}
 :root[data-opening] {
   overflow: hidden;
   overscroll-behavior: none;
@@ -651,6 +668,7 @@ dialog img,
   inset: 0 0 auto;
   height: 100svh;
   z-index: 2;
+  pointer-events: none;
   background: #000 url(assets/opening.webp) center / cover no-repeat;
 }
 :root[data-opening]:not([data-opening='reveal']) :is(header, .intro, .preview-controls) {
@@ -966,6 +984,9 @@ canvas {
   height: 600px;
   transform-origin: center 22.22222%;
   background: center/contain no-repeat url(assets/closed.webp);
+}
+.fallback canvas {
+  visibility: hidden;
 }
 .fallback .folded,
 .fallback .flat {

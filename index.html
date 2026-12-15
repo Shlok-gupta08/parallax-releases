@@ -9,6 +9,20 @@
       content="Control your Mac, dictate and follow AI tasks from your Mac’s notch. Explore Parallax for macOS 14 and later."
     />
     <link rel="icon" href="assets/icon.svg" />
+    <link rel="preload" as="image" href="assets/opening.webp" fetchpriority="high" media="(prefers-reduced-motion: no-preference)" />
+    <link rel="preload" as="fetch" href="assets/studio.mesh" fetchpriority="high" crossorigin />
+    <link rel="preload" as="image" href="assets/golden-gate.webp" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="studio.js" />
+    <link rel="modulepreload" href="timeline.mjs" />
+    <link rel="modulepreload" href="monitor.mjs" />
+    <link rel="modulepreload" href="icons.js" />
+    <link rel="modulepreload" href="releases.mjs" />
+    <script type="module" src="home.js"></script>
+    <script type="module" src="pricing.js"></script>
+  </head>
+  <body id="overview">
+    <button id="skip-intro" type="button">Skip intro</button>
     <script>
       // Suppress the settled page before its first paint, including cached reloads.
       if (
@@ -18,18 +32,33 @@
       ) {
         const root = document.documentElement;
         root.dataset.opening = 'loading';
-        // A stalled module or asset must never strand the visitor.
-        setTimeout(() => {
-          if (root.dataset.opening === 'loading') delete root.dataset.opening;
-        }, 4000);
+        // Keep the exit usable even while the module graph is downloading.
+        const skip = () => {
+          if (!root.dataset.opening) return;
+          delete root.dataset.opening;
+          document.dispatchEvent(new Event('intro-skipped'));
+        };
+        document.getElementById('skip-intro').onclick = skip;
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' || event.key === 'Tab') skip();
+        });
+        // Last resort only for a genuinely stalled/offline connection. Any download
+        // progress (mesh chunks or textures) resets the stall timer so slow connections
+        // never skip the opening animation while assets are still arriving.
+        let watchdog;
+        function watchLoading() {
+          clearTimeout(watchdog);
+          if (!document.hidden && root.dataset.opening === 'loading') {
+            watchdog = setTimeout(() => {
+              if (root.dataset.opening === 'loading') skip();
+            }, 30000);
+          }
+        }
+        document.addEventListener('visibilitychange', watchLoading);
+        document.addEventListener('intro-progress', watchLoading);
+        watchLoading();
       }
     </script>
-    <link rel="preload" as="image" href="assets/golden-gate.webp" />
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="home.js"></script>
-    <script type="module" src="pricing.js"></script>
-  </head>
-  <body id="overview">
     <header>
       <a class="brand" href="#overview"><img src="assets/icon.svg" alt="" />Parallax</a>
       <nav aria-label="Main">
@@ -100,8 +129,8 @@
                   />
                   <use href="#cable" />
                 </svg>
-                <div class="monitor">
-                  <div class="bezel"><img src="assets/floating.webp" alt="" /></div>
+                <div class="monitor" hidden>
+                  <div class="bezel"><img src="assets/floating.webp" loading="lazy" alt="" /></div>
                 </div>
               </div>
             </div>
@@ -265,6 +294,7 @@
         <div>
           <img
             src="assets/notched.webp"
+            loading="lazy"
             alt="Timer, album art, equalizer and an active session around the MacBook camera"
           />
         </div>
@@ -274,6 +304,7 @@
         <div>
           <img
             src="assets/floating.webp"
+            loading="lazy"
             alt="The same activities with Afterglow named in the floating music capsule"
           />
         </div>

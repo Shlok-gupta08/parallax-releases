@@ -374,11 +374,47 @@ void main(){
   pixel=vec4(color,1.);
 }`;
 
-async function loadGeometry() {
-  const response = await fetch('assets/studio.mesh');
-  if (!response.ok) throw new Error('Model unavailable');
-  const decoded = response.body.pipeThrough(new DecompressionStream('gzip'));
-  return new Response(decoded).arrayBuffer();
+async function withRetry(task, attempts = 3) {
+  let lastError;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await task();
+    } catch (err) {
+      lastError = err;
+      if (i + 1 < attempts) {
+        await new Promise((resolve) => setTimeout(resolve, 400 * (i + 1) ** 2));
+      }
+    }
+  }
+  throw lastError;
+}
+
+async function loadGeometry(onProgress) {
+  return withRetry(async () => {
+    const response = await fetch('assets/studio.mesh');
+    if (!response.ok) throw new Error('Model unavailable');
+    onProgress?.();
+    let stream = response.body;
+    if (onProgress && stream && typeof TransformStream === 'function') {
+      let lastPing = 0;
+      stream = stream.pipeThrough(
+        new TransformStream({
+          transform(chunk, controller) {
+            const now = performance.now();
+            if (now - lastPing >= 250) {
+              lastPing = now;
+              onProgress();
+            }
+            controller.enqueue(chunk);
+          },
+        }),
+      );
+    }
+    const decoded = stream.pipeThrough(new DecompressionStream('gzip'));
+    const buffer = await new Response(decoded).arrayBuffer();
+    onProgress?.();
+    return buffer;
+  });
 }
 
 function makeProgram(gl, vertex, fragment) {
@@ -400,7 +436,7 @@ function makeProgram(gl, vertex, fragment) {
 }
 
 function renderer(gl, data, images) {
-  const drawDisplay = displayRenderer(gl, makeProgram);
+  let drawDisplay;
   const program = makeProgram(gl, vertex, fragment);
   gl.enable(gl.DEPTH_TEST);
   gl.activeTexture(gl.TEXTURE0);
@@ -426,7 +462,9 @@ function renderer(gl, data, images) {
   });
   const anisotropy = gl.getExtension('EXT_texture_filter_anisotropic');
   const textures = {};
-  for (const [key, image] of Object.entries(images)) {
+  function upload(key) {
+    if (textures[key]) return textures[key];
+    const image = images[key];
     const texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
@@ -439,6 +477,7 @@ function renderer(gl, data, images) {
     }
     gl.generateMipmap(gl.TEXTURE_2D);
     textures[key] = texture;
+    return texture;
   }
   [
     'wallpaper',
@@ -453,13 +492,10 @@ function renderer(gl, data, images) {
   ].forEach((key, unit) => {
     gl.uniform1i(location(key), unit);
     gl.activeTexture(gl.TEXTURE0 + unit);
-    if (key !== 'panel') gl.bindTexture(gl.TEXTURE_2D, textures[key === 'clockFace' ? 'clock' : key]);
+    if (key !== 'panel') upload(key === 'clockFace' ? 'clock' : key);
   });
-  for (const [i, key] of ['studio-display', 'monitor', 'floating'].entries()) {
-    gl.activeTexture(gl.TEXTURE0 + 9 + i);
-    gl.bindTexture(gl.TEXTURE_2D, textures[key]);
-  }
   gl.activeTexture(gl.TEXTURE8);
+  for (const key of ['scan', 'match', 'controls']) upload(key);
   const camera = location('camera'),
     focus = location('target'),
     hinge = location('hinge'),
@@ -501,10 +537,18 @@ function renderer(gl, data, images) {
     gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (display) {
+      if (!drawDisplay) {
+        drawDisplay = displayRenderer(gl, makeProgram);
+        for (const [i, key] of displayImages.entries()) {
+          gl.activeTexture(gl.TEXTURE0 + 9 + i);
+          upload(key);
+        }
+        gl.activeTexture(gl.TEXTURE8);
+      }
       drawDisplay(display, w, h);
       gl.useProgram(program);
     }
-    gl.bindTexture(gl.TEXTURE_2D, textures[screen]);
+    gl.bindTexture(gl.TEXTURE_2D, upload(screen));
     gl.uniform4fv(camera, pose);
     gl.uniform4fv(focus, target ?? [0, 0, 0, 0]);
     gl.uniform4fv(hinge, lidTransform(pose[0]));
@@ -530,48 +574,39 @@ function renderer(gl, data, images) {
   };
 }
 
-export async function studio(canvas, refresh) {
+const displayImages = ['studio-display', 'monitor', 'floating'];
+const openingImages = [
+  'wallpaper', 'controls', 'scan', 'match', 'desktop', 'clock', 'login', 'keys', 'lightMap', 'padlock', 'player',
+];
+const extraImages = ['agents', 'voice', 'shelf', 'notched', ...displayImages];
+
+async function loadImage(name, onProgress) {
+  const file = { wallpaper: 'golden-gate', lightMap: 'light' }[name] ?? name;
+  const image = await withRetry(async () => {
+    const img = new Image();
+    img.src = 'assets/' + file + '.webp';
+    await img.decode();
+    return img;
+  });
+  onProgress?.();
+  if (name !== 'studio-display') return image;
+  const plate = document.createElement('canvas');
+  plate.width = 1876;
+  plate.height = 1600;
+  plate.getContext('2d').drawImage(image, 0, 0, plate.width, plate.height);
+  return plate;
+}
+
+export async function studio(canvas, refresh, { deferExtras = false, onProgress } = {}) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true });
   if (!gl) throw new Error('WebGL unavailable');
-  const [mesh, ...entries] = await Promise.all([
-    loadGeometry(),
-    ...[
-      'wallpaper',
-      'controls',
-      'agents',
-      'voice',
-      'shelf',
-      'scan',
-      'match',
-      'desktop',
-      'clock',
-      'notched',
-      'login',
-      'keys',
-      'lightMap',
-      'padlock',
-      'player',
-      'studio-display',
-      'monitor',
-      'floating',
-    ].map(async (name) => {
-      const image = new Image();
-      const file = { wallpaper: 'golden-gate', lightMap: 'light' }[name] ?? name;
-      image.src = 'assets/' + file + '.webp';
-      await image.decode();
-      // The housing has no interface text. A two-times studio pass is
-      // enough for the monitor at its largest layout size.
-      if (name === 'studio-display') {
-        const plate = document.createElement('canvas');
-        plate.width = 1876;
-        plate.height = 1600;
-        plate.getContext('2d').drawImage(image, 0, 0, plate.width, plate.height);
-        return [name, plate];
-      }
-      return [name, image];
-    }),
-  ]);
-  const images = Object.fromEntries(entries);
+  const images = {};
+  const load = async (name) => { images[name] = await loadImage(name, onProgress); };
+  // Offline renderers need every pose immediately. The website can start
+  // before later feature panels and the external display finish downloading.
+  const required = deferExtras ? openingImages : [...openingImages, ...extraImages];
+  const [mesh] = await Promise.all([loadGeometry(onProgress), ...required.map(load)]);
+  onProgress?.();
   let draw = renderer(gl, mesh, images);
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
@@ -582,9 +617,17 @@ export async function studio(canvas, refresh) {
     draw = renderer(gl, mesh, images);
     refresh();
   });
+  if (deferExtras) {
+    for (const key of extraImages) {
+      // If a preview is requested early (or an image fails), its CSS fallback
+      // remains available without interrupting the rest of the tour.
+      load(key).then(refresh, () => {});
+    }
+  }
   const limit = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE);
   return (state, w, h) => {
-    if (!draw) return false;
+    if (!draw || !images[state.screen]) return false;
+    if (state.display && !displayImages.every((key) => images[key])) return false;
     const scale = Math.min(devicePixelRatio, 3, limit / Math.max(w, h), Math.sqrt(9437184 / (w * h)));
     const width = Math.round(w * scale),
       height = Math.round(h * scale);
