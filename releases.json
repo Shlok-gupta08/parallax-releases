@@ -1,5 +1,20 @@
 [
   {
+    "tag_name": "v1.1.1+build.20261215230341",
+    "prerelease": false,
+    "draft": false,
+    "body": "> **Installation notice**\n> This Apple silicon build is signed with Apple Development and has not been notarized by Apple. macOS may prevent it from opening.\n\n\n### Improved\n- Get a personal message in Parallax when your plan, trial, connected Macs or feedback status changes.\n- Find update checks, channel preferences and release history together in the new Updates sidebar tab.\n- Select a permission in Settings or onboarding to browse the features that use it. Search by name or browse by category, with familiar icons and colors from All Features.",
+    "assets": [
+      {
+        "name": "Parallax.dmg",
+        "browser_download_url": "https://github.com/Shlok-gupta08/parallax-releases/releases/download/v1.1.1%2Bbuild.20261215230341/Parallax.dmg",
+        "size": 64304891,
+        "digest": "sha256:3faeb6130769efe618aef0f3321c7512ddc3f3c64282e4cc69350a3287c607d6"
+      }
+    ],
+    "unnotarized": true
+  },
+  {
     "tag_name": "v1.1.0+build.20261215200246",
     "prerelease": false,
     "draft": false,
