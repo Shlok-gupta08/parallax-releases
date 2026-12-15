@@ -21,6 +21,7 @@
       <p>The Mac app stores session credentials in macOS Keychain. On the checkout site, session data stays in your browser’s session storage. You can sign out from Account &amp; Plans.</p>
       <h2>Trial and license checks</h2>
       <p>The Mac app derives a one-way identifier from the hardware UUID and serial number. It sends the hash and a device name for activation. Raw hardware identifiers stay on your Mac. Supabase stores the hash, encrypted device name, trial dates, activation and last verification times, and license records. These checks limit trials and count active Macs. They do not record which features you use.</p>
+      <p>We store account and feedback messages encrypted until your app acknowledges them. Messages for a reserved license wait for the account that claims it. macOS notifications only announce that a message is available. Open Parallax to read it.</p>
       <h2>Settings and local content</h2>
       <p>Account settings sync is on by default where available. Portable settings can include shortcuts, custom links, text snippets and app preferences. The service encrypts backups in transit and at rest and decrypts them to restore your settings. You can turn off auto-sync in Account &amp; Plans. Turning it off does not erase an existing backup.</p>
       <p>Clipboard history, shelf files, camera frames and face enrollment data are not included in account backups. Dictation runs locally. If you choose to share a screenshot or recording, the selected content is uploaded to the sharing service. Feedback includes your message and any diagnostics you choose to attach.</p>
@@ -32,7 +33,7 @@
       <p>You can remove a connection when another usable sign-in method remains. You can also revoke access in your provider’s account settings. Signing out or revoking access does not delete your Parallax account.</p>
       <h2>Contact</h2>
       <p>For support, access, correction or deletion requests, email <a href="mailto:parallax.support08@gmail.com">parallax.support08@gmail.com</a>. Please leave passwords and license keys out of your message.</p>
-      <p><small>Last updated 14 December 2026</small></p>
+      <p><small>Last updated 16 December 2026</small></p>
     </main>
     <footer><a href="../">Parallax home</a><a href="../terms/">Terms of Service</a></footer>
   </body>
