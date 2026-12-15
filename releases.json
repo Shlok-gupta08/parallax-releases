@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "tag_name": "v1.0.0+build.20261215030440",
+    "prerelease": false,
+    "draft": false,
+    "body": "> **Installation notice**\n> This Apple silicon build is signed with Apple Development and has not been notarized by Apple. macOS may prevent it from opening.\n\n\n### Highlights\n- Reach music, AI agent limits, downloads, files and timers right from your Mac\u2019s Dynamic Island.\n- Unlock your Mac locally with Face Unlock and control Lock Screen Music & Lyrics without waking your desktop.\n- Dictate completely offline, snap windows into layouts, capture and annotate screenshots or screen recordings, and search clipboard history.\n- Sign in with Google to start a 7-day free trial, manage your active Macs, and keep your preferences encrypted and synced across your Macs.\n- Customize Settings with Liquid Glass or Translucent styling, share or zip files straight from the Shelf, and fine-tune Island sliders by scrolling.\n\n### Added\n- Obsidian Liquid Glass Settings Studio with curated workspaces, global \u2318F search, and unified About & Account hub (Updates, Plans, Active Macs, Sign-In Methods, Encrypted Cloud Settings Backup, and Feedback).\n- Dynamic Island with live activities (Music, AI Agents for Claude Code/Codex/Antigravity, Downloads, Timer, Stopwatch, Calendar, Screen Recording, File Shelf, Teleprompter, Shortcuts, Watch, Call) and 1:1 trackpad scrolling.\n- Local on-device Face Unlock (CoreML SFace, Fast Unlock & Blink Liveness, Dark-Room Fill Light, local Keychain vault) and Lock Screen Music & Lyrics player.\n- Offline Dictation engine (local Whisper models, custom vocabulary, spoken replacements, transcript history) and under-camera Teleprompter.\n- File Shelf with quick AirDrop, Share, app handoff, and one-click ZIP compression.\n- Media Studio, Screenshot & Screen Recorder editors, Window Snapping & Layouts, App Switcher, Dock Previews, Radial Menu, Clipboard History, and System Maintenance tools.\n- Account-bound licensing (Single 1-Mac and Pro 3-Mac plans) with regional pricing, encrypted per-account settings auto-backup & restore, and zero tracking or analytics.\n\n### Fixed\n- Keep paused media paused in the Island (including browser videos) and recover live music waveforms smoothly after audio-output changes.\n- Honor Liquid Glass and Translucent materials consistently across expanded activity cards, embedded panels, and activity handoffs.\n- Support fine trackpad scrolling directly on Dynamic Island volume, brightness, keyboard backlight, and mixer sliders without overshoot.\n- Automatically retry encrypted cloud settings and account sync cleanly across transient network drops.",
+    "assets": [
+      {
+        "name": "Parallax.dmg",
+        "browser_download_url": "https://github.com/Shlok-gupta08/parallax-releases/releases/download/v1.0.0%2Bbuild.20261215030440/Parallax.dmg",
+        "size": 68494679,
+        "digest": "sha256:89118b1d55b75b103caba2ea06af29ca5c717ac04d73a8b01b34584799f87d71"
+      }
+    ],
+    "unnotarized": true
+  }
+]
