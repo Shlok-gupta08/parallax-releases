@@ -357,7 +357,9 @@ async function download() {
     }
     link.href = installer.url;
     link.textContent = 'Download Parallax ' + installer.version + ' (.dmg)';
-    status.textContent = 'Your download should start automatically. If it doesn’t, use the link below.';
+    status.textContent = installer.unnotarized
+      ? 'This Apple silicon build has not been notarized by Apple. macOS may prevent it from opening. If the download doesn’t start, use the link below.'
+      : 'Your download should start automatically. If it doesn’t, use the link below.';
     link.hidden = false;
     window.location.assign(installer.url);
   } catch {

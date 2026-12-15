@@ -15,7 +15,9 @@ export function stableInstaller(releases) {
     const version = match[1];
     const build = BigInt(match[2] ?? 0);
     const order = best ? version.localeCompare(best.version, 'en', { numeric: true }) : 1;
-    if (order > 0 || (order === 0 && build > best.build)) best = { url, version, build };
+    if (order > 0 || (order === 0 && build > best.build)) {
+      best = { url, version, build, unnotarized: item.unnotarized === true };
+    }
   }
-  return best && { url: best.url, version: best.version };
+  return best && { url: best.url, version: best.version, unnotarized: best.unnotarized };
 }
