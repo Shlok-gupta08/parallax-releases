@@ -1,5 +1,20 @@
 [
   {
+    "tag_name": "v1.1.2+build.20261216161804",
+    "prerelease": false,
+    "draft": false,
+    "body": "> **Installation notice**\n> This Apple silicon build is signed with Apple Development and has not been notarized by Apple. macOS may prevent it from opening.\n\n\n### Highlights\n- Full macOS 27 Privacy & Security deep-link support: Accessibility, Full Disk Access, Screen Recording, Bluetooth, and every other permission now jump straight to their exact System Settings subpage.\n- Explicit on-device privacy assurance and a one-click **Read Privacy Policy** button across Onboarding, Settings \u2192 Permissions, and Guided Setup.\n- Redesigned Obsidian Liquid Glass **Guided Setup** distinguishing 1-click macOS popups from System Settings toggles, plus a **Bluetooth** permission card with zero surprise prompts at startup.\n- Unified **Paused / Locked** states across all feature pages and a live floating **Permission Required** HUD whenever you trigger an enabled shortcut or feature whose permission was revoked.\n\n### Improved\n- Rebuilt **Guided Setup** with grouped System Settings vs 1-Click Popup selection cards, step progress bar, macOS multi-stage security prompt guidance, per-permission feature inspection, and one-click Relaunch when macOS requires restart.\n- Added **Bluetooth** to the Permissions portal, Feature Catalog, and All Features so you can inspect and grant Bluetooth access explicitly instead of seeing an unexpected system prompt after launch.\n- Greyed out entire feature workspaces and cards (Offline Dictation, Face ID Unlock, Capture & Tools, Command Bar, Active Dock Icon Click, Input & Shortcuts, and Files & Clipboard) with faded lock / Paused indicators whenever required permissions are missing or revoked.\n- Added floating **Permission Required** HUD notifications with one-click Allow and Permissions actions when invoking Offline Dictation, Screenshots, Screen Recording, Screen Text (OCR), Paste as Plain Text, Window Layouts, or Watch Area without the required macOS access.\n\n### Fixed\n- Fixed Accessibility and Full Disk Access links landing on the top-level Privacy & Security pane on macOS 27 instead of opening their exact subpages.\n- Improved instant permission detection when toggling Accessibility, Full Disk Access, or Files & Folders in System Settings without restarting Parallax.\n- Prevented Bluetooth accessory and battery monitors from triggering macOS Bluetooth prompts before Bluetooth access is granted.",
+    "assets": [
+      {
+        "name": "Parallax.dmg",
+        "browser_download_url": "https://github.com/Shlok-gupta08/parallax-releases/releases/download/v1.1.2%2Bbuild.20261216161804/Parallax.dmg",
+        "size": 64551171,
+        "digest": "sha256:48c5ade90b9fdd78948989c2b2987e54e93b1c8e3f60c451a1f454a21b6c03ee"
+      }
+    ],
+    "unnotarized": true
+  },
+  {
     "tag_name": "v1.1.1+build.20261215230341",
     "prerelease": false,
     "draft": false,
