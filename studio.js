@@ -194,12 +194,20 @@ vec3 displayColor(){
     float edge=roundedBox(vec2(d.x,max(0.,d.y-halfSize.y)),halfSize,radius);
     float reveal=smoothstep(.52,.98,expansion);
     float rail=smoothstep(.78,1.,expansion);
-    bool outside=abs(d.x)>body.x*.5 || d.y>body.y;
-    vec2 q=(d+vec2(0.,outside ? -7.*(1.-rail) : 0.))/panelSize+vec2(.5,0.);
+    bool isLeft=d.x<-body.x*.5;
+    bool isRight=d.x>body.x*.5;
+    bool isBottom=d.y>body.y;
+    bool outside=isLeft || isRight || isBottom;
+    // Slide each capsule dock outward from behind the island's corresponding edge.
+    vec2 railShift=vec2(isLeft ? -14.*(1.-rail) : (isRight ? 14.*(1.-rail) : 0.),
+                        isBottom ? 10.*(1.-rail) : 0.);
+    vec2 q=(d+railShift)/panelSize+vec2(.5,0.);
     vec4 layer=texture(panel,clamp(q,0.,1.));
     if(any(lessThan(q,vec2(0.)))||any(greaterThan(q,vec2(1.)))) return desk;
+    // Keep emerging side/bottom docks strictly outside the island body contour.
     float surface=1.-smoothstep(-.7,.7,edge);
-    float alpha=outside ? rail : surface;
+    float outsideMask=outside ? (1.-surface)*rail : 0.;
+    float alpha=outside ? outsideMask : surface;
     vec3 frost=textureLod(wallpaper,wall,4.).rgb;
     vec3 glass=mix(desk,frost,.72*layer.a*alpha);
     vec3 color=over(glass,layer,1.);
