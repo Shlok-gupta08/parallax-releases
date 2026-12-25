@@ -1,5 +1,20 @@
 [
   {
+    "tag_name": "v1.2.1+build.20261225212956",
+    "prerelease": false,
+    "draft": false,
+    "body": "> **Installation notice**\n> This Apple silicon build is signed with Apple Development and has not been notarized by Apple. macOS may prevent it from opening.\n\n\n### Highlights\n- **Major Battery Life & Idle Energy Breakthrough:** Eliminated the 200Hz Metal residency-set spin loop in Offline Dictation (`~175\u00d7` fewer idle wakeups, `0.0` Energy Impact at rest), fixed repeated full-corpus Antigravity DB scans & uncached pricing spikes (`42\u201357%` CPU spikes eliminated), and switched Focus and Screen Recording monitoring to event-driven watchers\u2014cutting total background idle wakeups by ~40\u00d7.\n- **Rock-Solid Multi-Display Dynamic Island:** Crossing the cursor between built-in and external displays no longer causes Dynamic Island pills to shrink and expand repeatedly, and external-monitor volume, brightness, and notification HUDs now morph smoothly in place while keeping side activity pills mounted.\n- **Reliable Output Switcher for HDMI TVs & External Monitors:** Cycling audio outputs automatically adapts when you unplug an older device and connect an HDMI TV or external monitor instead of staying stuck on built-in MacBook speakers.\n\n### Improved\n- **Zero-Wakeup Offline Dictation Worker:** Disabled `ggml-metal`'s background residency-set heartbeat loop (`GGML_METAL_NO_RESIDENCY=1`) so a warm speech model consumes `0.0%` CPU and `0.0` Energy Impact while idle, and deferred launching the worker until first dictation so app startup and onboarding use zero extra speech-model RAM.\n- **Incremental AI Agent Usage & Cached Pricing:** Fixed `AgentPricing.cost()` bypassing its price cache and upgraded `AgentAntigravityUsageReader` + `AgentUsageStore` to O(delta) connected-component incremental updates with SQLite tail-scans and horizon mtime pruning\u2014keeping active 10 s live tracking while eliminating periodic CPU and 80+ MB RAM spikes across large conversation histories.\n- **Event-Driven Background Efficiency:** Shared Mission Control window-list snapshots across displays (cutting multi-display WindowServer IPC), added a kernel `kqueue` watcher on the macOS Focus database and an app-launch observer for native `screencaptureui` recordings, and relaxed idle polling cadences across Calls, Dock Preview, Clipboard History, and idle Agent monitors.\n\n### Fixed\n- **Multi-Display Pill Resize Thrashing:** Stopped casual cursor movement across displays from swapping the interactive island host and mirrors when every display already shows its own island, preserved measured menu-bar side room across display handoffs, and snapped cross-display viewport transitions without shrink/expand springs.\n- **External Monitor HUD Pill Collapse:** Kept the secondary-display mirror pill deck mounted during volume, brightness, keyboard-light, and notification HUDs so the primary pill morphs smoothly into the HUD while satellite pills slide aside and return smoothly at 120fps.\n- **Audio Output Switcher Stuck on Built-In Speakers:** Stopped auto-freezing connected device UIDs when enabling Output Switcher and added automatic fallback to all connected outputs when a saved multi-device list leaves only one connected device alongside a newly attached HDMI TV or monitor.",
+    "assets": [
+      {
+        "name": "Parallax.dmg",
+        "browser_download_url": "https://github.com/Shlok-gupta08/parallax-releases/releases/download/v1.2.1%2Bbuild.20261225212956/Parallax.dmg",
+        "size": 73039752,
+        "digest": "sha256:65bb4966dcfb653fc482612e195237f2d15ac7a19ec1f8a7eab960a1e9b327bd"
+      }
+    ],
+    "unnotarized": true
+  },
+  {
     "tag_name": "v1.2.0+build.20261223185517",
     "prerelease": false,
     "draft": false,
