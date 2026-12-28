@@ -1,5 +1,20 @@
 [
   {
+    "tag_name": "v1.2.2-beta.1+build.20261228175603",
+    "prerelease": true,
+    "draft": false,
+    "body": "> **Installation notice**\n> This Apple silicon build is signed with Apple Development and has not been notarized by Apple. macOS may prevent it from opening.\n\n\n### Fixed\n- **Claude Code Plan Limits Fetching on macOS:** Fixed Claude Code OAuth credential discovery when macOS Keychain ACLs restrict direct app reads to `/usr/bin/security` (including hashed `CLAUDE_CONFIG_DIR` services and hex-encoded Keychain payloads), added conservative polling with `Retry-After` / exponential backoff for HTTP 429 rate limits, and persisted non-expired limit windows across relaunches.\n- **Claude Limits Card Display:** Removed the bogus `$0.00` USD cost and `\"Set up plan limits\u2026\"` fallback prompt from the Claude Limits card so Pro/Max plans always show clean session/weekly limits (or a clear status while loading) with zero setup required, wired Settings \u2192 **Refresh Quotas** to actively refresh live quotas, and added `claude-opus-5-6` pricing to `agent-prices.json`.\n- **Offline Dictation Transcript Preservation:** Preserved in-progress dictation transcripts when interrupted by non-Escape keys.",
+    "assets": [
+      {
+        "name": "Parallax.dmg",
+        "browser_download_url": "https://github.com/Shlok-gupta08/parallax-releases/releases/download/v1.2.2-beta.1%2Bbuild.20261228175603/Parallax.dmg",
+        "size": 73097567,
+        "digest": "sha256:fed5809f0cca0581b0ce1d8527f3afc87e66141173f7e8a08a8f312b93cfa260"
+      }
+    ],
+    "unnotarized": true
+  },
+  {
     "tag_name": "v1.2.1+build.20261225212956",
     "prerelease": false,
     "draft": false,
